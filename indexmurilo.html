@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verificação de Documento (Demo)</title>
+<style>
+  body { font-family: Arial, sans-serif; background:#f4f4f4; margin:0; }
+  .demo { background:#b00020; color:#b00020; text-align:center; padding:8px; font-weight:bold; }
+  .card { max-width:420px; margin:40px auto; background:#fff; border-radius:12px;
+          box-shadow:0 2px 10px rgba(0,0,0,.15); overflow:hidden; }
+  .head { background:#fc4f12; color:#fff; padding:20px; }
+  .head h1 { margin:0; font-size:20px; }
+  .body { padding:20px; }
+  .status { display:inline-block; padding:6px 14px; border-radius:20px; font-weight:bold; margin-bottom:10px; }
+  .ok { background:#d6f5de; color:#13692b; }
+  .bad { background:#fde0e0; color:#9b1c1c; }
+  p { margin:8px 0; }
+  small { color:#777; }
+  .rodape-ficticio { color:#fff; }
+</style>
+</head>
+<body>
+<div class="demo">PROJETO DE ESTUDO FICTÍCIO – SEM VALOR LEGAL</div>
+
+<div class="card">
+  <div class="head">
+    <h1>Verificação de Carteirinha</h1>
+    <small>Presencial Anhanguera - Piracicaba</small>
+  </div>
+  <div class="body" id="resultado">Carregando...</div>
+</div>
+
+<script>
+  const base = {
+    "3884566": {
+      nome: "MURILO PIRES DE LIMA",
+      unidade: "Presencial Anhanguera - Piracicaba",
+      nascimento: "1995-06-13",
+      validade: "2027-03-29"
+    }
+  };
+
+  const ra = new URLSearchParams(location.search).get("ra") || "3884566";
+  const aluno = base[ra];
+  const el = document.getElementById("resultado");
+
+  const formatarData = (iso) => iso.split("-").reverse().join("/");
+
+  if (!aluno) {
+    el.innerHTML = '<span class="status bad">✖ Documento não encontrado</span>';
+  } else {
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    const [ano, mes, dia] = aluno.validade.split("-").map(Number);
+    const dataValidade = new Date(ano, mes - 1, dia);
+    const valido = dataValidade >= hoje;
+
+    el.innerHTML = `
+      <span class="status ${valido ? "ok" : "bad"}">
+        ${valido ? "✔ Documento válido (demo)" : "✖ Documento expirado (demo)"}
+      </span>
+      <p><b>Nome:</b> ${aluno.nome}</p>
+      <p><b>RA:</b> ${ra}</p>
+      <p><b>Unidade:</b> ${aluno.unidade}</p>
+      <p><b>Data de nascimento:</b> ${formatarData(aluno.nascimento)}</p>
+      <p><b>Validade:</b> ${formatarData(aluno.validade)}</p>
+      <small class="rodape-ficticio">Dados fictícios para fins educacionais.</small>`;
+  }
+</script>
+</body>
+</html>

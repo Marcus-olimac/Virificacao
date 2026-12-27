@@ -3,10 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verificação de Documento (Demo)</title>
+<title>Verificação de Documento</title>
 <style>
   body { font-family: Arial, sans-serif; background:#f4f4f4; margin:0; }
-  .demo { background:#b00020; color:#b00020; text-align:center; padding:8px; font-weight:bold; }
   .card { max-width:420px; margin:40px auto; background:#fff; border-radius:12px;
           box-shadow:0 2px 10px rgba(0,0,0,.15); overflow:hidden; }
   .head { background:#fc4f12; color:#fff; padding:20px; }
@@ -16,12 +15,9 @@
   .ok { background:#d6f5de; color:#13692b; }
   .bad { background:#fde0e0; color:#9b1c1c; }
   p { margin:8px 0; }
-  small { color:#777; }
-  .rodape-ficticio { color:#fff; }
 </style>
 </head>
 <body>
-<div class="demo">PROJETO DE ESTUDO FICTÍCIO – SEM VALOR LEGAL</div>
 
 <div class="card">
   <div class="head">
@@ -58,14 +54,13 @@
 
     el.innerHTML = `
       <span class="status ${valido ? "ok" : "bad"}">
-        ${valido ? "✔ Documento válido (demo)" : "✖ Documento expirado (demo)"}
+        ${valido ? "✔ Documento válido" : "✖ Documento expirado"}
       </span>
       <p><b>Nome:</b> ${aluno.nome}</p>
       <p><b>RA:</b> ${ra}</p>
       <p><b>Unidade:</b> ${aluno.unidade}</p>
       <p><b>Data de nascimento:</b> ${formatarData(aluno.nascimento)}</p>
-      <p><b>Validade:</b> ${formatarData(aluno.validade)}</p>
-      <small class="rodape-ficticio">Dados fictícios para fins educacionais.</small>`;
+      <p><b>Validade:</b> ${formatarData(aluno.validade)}</p>`;
   }
 </script>
 </body>
